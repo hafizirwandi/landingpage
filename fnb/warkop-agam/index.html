@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Warkop Agam Medan - Spesial Mie Bangladesh</title>
+    <meta
+      name="description"
+      content="Nikmati Mie Bangladesh asli Medan, TST, dan Kopi Hitam terbaik di Warkop Agam. Tempat nongkrong asik dengan cita rasa otentik. Buka 24 Jam!"
+    />
+
+    <!-- Google Fots -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Oswald:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js"
+    ></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              "agam-red": "#D32F2F",
+              "agam-yellow": "#FBC02D",
+              "agam-green": "#388E3C",
+              "agam-dark": "#1a1a1a",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              display: ["Oswald", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      [x-cloak] {
+        display: none !important;
+      }
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 text-gray-800 font-sans antialiased">
+    <!-- Navbar -->
+    <nav
+      x-data="{ open: false, scanned: false }"
+      @scroll.window="scanned = (window.pageYOffset > 20) ? true : false"
+      :class="{ 'bg-agam-red shadow-lg py-2': scanned, 'bg-transparent py-4': !scanned }"
+      class="fixed w-full top-0 z-50 transition-all duration-300"
+    >
+      <div class="container mx-auto px-4 flex justify-between items-center">
+        <!-- Logo -->
+        <a
+          href="#"
+          class="text-2xl font-display font-bold text-white uppercase tracking-wider flex items-center gap-2"
+        >
+          <span class="bg-agam-yellow text-agam-red px-2 py-1 rounded"
+            >AGAM</span
+          >
+          MEDAN
+        </a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden md:flex space-x-8 items-center">
+          <a
+            href="#home"
+            class="text-white hover:text-agam-yellow transition font-medium"
+            >Beranda</a
+          >
+          <a
+            href="#about"
+            class="text-white hover:text-agam-yellow transition font-medium"
+            >Tentang</a
+          >
+          <a
+            href="#menu"
+            class="text-white hover:text-agam-yellow transition font-medium"
+            >Menu</a
+          >
+          <a
+            href="#gallery"
+            class="text-white hover:text-agam-yellow transition font-medium"
+            >Galeri</a
+          >
+          <a
+            href="#location"
+            class="px-5 py-2 bg-agam-yellow text-agam-red font-bold rounded-full hover:bg-white transition transform hover:scale-105"
+            >Lokasi</a
+          >
+        </div>
+
+        <!-- Mobile Button -->
+        <button
+          @click="open = !open"
+          class="md:hidden text-white focus:outline-none"
+        >
+          <svg
+            class="w-8 h-8"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              x-show="!open"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+            <path
+              x-show="open"
+              x-cloak
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        x-show="open"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 -translate-y-4"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-4"
+        class="md:hidden bg-white border-t-4 border-agam-yellow shadow-xl absolute w-full left-0"
+      >
+        <div class="flex flex-col p-4 space-y-4">
+          <a
+            @click="open = false"
+            href="#home"
+            class="text-gray-800 hover:text-agam-red font-bold"
+            >Beranda</a
+          >
+          <a
+            @click="open = false"
+            href="#about"
+            class="text-gray-800 hover:text-agam-red font-bold"
+            >Tentang</a
+          >
+          <a
+            @click="open = false"
+            href="#menu"
+            class="text-gray-800 hover:text-agam-red font-bold"
+            >Menu</a
+          >
+          <a
+            @click="open = false"
+            href="#gallery"
+            class="text-gray-800 hover:text-agam-red font-bold"
+            >Galeri</a
+          >
+          <a
+            @click="open = false"
+            href="#location"
+            class="block text-center bg-agam-red text-white py-2 rounded font-bold"
+            >Kunjungi Kami</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="relative h-screen flex items-center justify-center overflow-hidden"
+    >
+      <!-- Background Image with Overlay -->
+      <div class="absolute inset-0 bg-black/60 z-10"></div>
+      <img
+        src="https://images.unsplash.com/photo-1555126634-323283e090fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80"
+        alt="Warkop Agam Atmosphere - Night Street Food"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+
+      <div class="relative z-20 text-center px-4 max-w-4xl mx-auto">
+        <span
+          class="inline-block py-1 px-3 border border-agam-yellow text-agam-yellow rounded-full text-sm font-bold tracking-wider mb-4 animate-bounce"
+        >
+          BUKA 24 JAM
+        </span>
+        <h1
+          class="text-5xl md:text-7xl font-display font-bold text-white mb-6 leading-tight text-shadow"
+        >
+          CITA RASA LEGENDARIS <br />
+          <span class="text-agam-yellow">WARKOP AGAM</span>
+        </h1>
+        <p class="text-gray-200 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
+          Pelopor Mie Bangladesh di Medan. Racikan bumbu rempah autentik yang
+          bikin nagih, ditemani segelas TST creamy yang nikmat.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#menu"
+            class="px-8 py-4 bg-agam-red text-white font-bold rounded-lg hover:bg-red-700 transition shadow-lg text-lg"
+          >
+            Lihat Menu
+          </a>
+          <a
+            href="#location"
+            class="px-8 py-4 bg-white text-agam-dark font-bold rounded-lg hover:bg-gray-100 transition shadow-lg text-lg"
+          >
+            Arah Lokasi
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div
+        class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-20 animate-pulse text-white"
+      >
+        <svg
+          class="w-10 h-10"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 14l-7 7m0 0l-7-7m7 7V3"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+          <div class="w-full md:w-1/2">
+            <div
+              class="relative rounded-2xl overflow-hidden shadow-2xl rotate-2 hover:rotate-0 transition duration-500"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Cooking Process"
+                class="w-full h-auto"
+              />
+              <div
+                class="absolute bottom-0 left-0 bg-agam-red text-white px-6 py-4 rounded-tr-xl"
+              >
+                <p class="font-display font-bold text-2xl">SEJAK 1999</p>
+              </div>
+            </div>
+          </div>
+          <div class="w-full md:w-1/2">
+            <h3 class="text-agam-red font-bold tracking-widest uppercase mb-2">
+              Tentang Kami
+            </h3>
+            <h2 class="text-4xl font-display font-bold text-agam-dark mb-6">
+              Lebih Dari Sekedar Warkop Biasa
+            </h2>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              Warkop Agam bermula dari semangat menyajikan kuliner jalanan yang
+              berkualitas. Kami terkenal dengan
+              <strong class="text-agam-dark">Mie Bangladesh</strong>, hidangan
+              mie dengan bumbu rempah rahasia yang kental dan sedikit pedas,
+              berbeda dari mie instan biasa.
+            </p>
+            <p class="text-gray-600 mb-8 leading-relaxed">
+              Tempat kami bukan hanya soal makanan, tapi soal kebersamaan. Mulai
+              dari anak muda hingga orang tua, semua berkumpul di sini untuk
+              menikmati suasana hangat ditemani segelas Kopi Hitam atau Teh Susu
+              Telur (TST) khas kami.
+            </p>
+            <div class="grid grid-cols-3 gap-4 text-center">
+              <div class="p-4 bg-red-50 rounded-lg">
+                <span class="block text-3xl font-bold text-agam-red mb-1"
+                  >20+</span
+                >
+                <span class="text-sm text-gray-600">Tahun Pengalaman</span>
+              </div>
+              <div class="p-4 bg-yellow-50 rounded-lg">
+                <span class="block text-3xl font-bold text-agam-yellow mb-1"
+                  >24</span
+                >
+                <span class="text-sm text-gray-600">Jam Buka</span>
+              </div>
+              <div class="p-4 bg-green-50 rounded-lg">
+                <span class="block text-3xl font-bold text-agam-green mb-1"
+                  >100%</span
+                >
+                <span class="text-sm text-gray-600">Halal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <span class="text-agam-red font-bold tracking-widest uppercase"
+            >Menu Andalan</span
+          >
+          <h2 class="text-4xl font-display font-bold text-agam-dark mt-2">
+            Pilihan Favorit Pelanggan
+          </h2>
+          <div class="w-24 h-1 bg-agam-yellow mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Menu Item 1: Mie Bangladesh -->
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden group hover:-translate-y-2 transition duration-300"
+          >
+            <div class="h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1552611052-33e04de081de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Mie Bangladesh Spicy"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-bold text-agam-dark font-display">
+                  Mie Bangladesh
+                </h3>
+                <span class="text-agam-red font-bold">Rp 18.000</span>
+              </div>
+              <p class="text-gray-600 mb-4 text-sm">
+                Mie dengan bumbu rempah khas Aceh-Medan yang kental, disajikan
+                'nyemek' dengan taburan bawang goreng.
+              </p>
+              <div class="flex items-center gap-2">
+                <span
+                  class="bg-red-100 text-agam-red text-xs px-2 py-1 rounded-full font-bold"
+                  >Best Seller</span
+                >
+                <span
+                  class="bg-orange-100 text-orange-600 text-xs px-2 py-1 rounded-full font-bold"
+                  >Pedas</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu Item 2: TST -->
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden group hover:-translate-y-2 transition duration-300"
+          >
+            <div class="h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1512401824143-6df278ac99d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="TST Teh Susu Telur Foam"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-bold text-agam-dark font-display">
+                  TST (Teh Susu Telur)
+                </h3>
+                <span class="text-agam-red font-bold">Rp 15.000</span>
+              </div>
+              <p class="text-gray-600 mb-4 text-sm">
+                Minuman stamina legendaris. Teh pekat dicampur susu kental manis
+                dan kuning telur, dikocok hingga creamy.
+              </p>
+              <div class="flex items-center gap-2">
+                <span
+                  class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full font-bold"
+                  >Recommended</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu Item 3: Kopi Hitam -->
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden group hover:-translate-y-2 transition duration-300"
+          >
+            <div class="h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Kopi Hitam Gelas Tradisional"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-bold text-agam-dark font-display">
+                  Kopi Hitam Tradisional
+                </h3>
+                <span class="text-agam-red font-bold">Rp 10.000</span>
+              </div>
+              <p class="text-gray-600 mb-4 text-sm">
+                Biji kopi pilihan yang direbus (kopi saring) menghasilkan aroma
+                kuat dan rasa yang nendang. Tanpa ampas.
+              </p>
+              <div class="flex items-center gap-2">
+                <span
+                  class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded-full font-bold"
+                  >Classic</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu Item 4: Roti Bakar -->
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden group hover:-translate-y-2 transition duration-300"
+          >
+            <div class="h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1584776293029-4125f6f3ccaf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Roti Bakar"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-bold text-agam-dark font-display">
+                  Roti Bakar Agam
+                </h3>
+                <span class="text-agam-red font-bold">Rp 12.000</span>
+              </div>
+              <p class="text-gray-600 mb-4 text-sm">
+                Roti tawar tebal dibakar sempurna dengan pilihan selai srikaya,
+                coklat, atau keju melimpah.
+              </p>
+            </div>
+          </div>
+          <!-- Menu Item 5: Indomie Rebus -->
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden group hover:-translate-y-2 transition duration-300"
+          >
+            <div class="h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Indomie Rebus"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-bold text-agam-dark font-display">
+                  Indomie Telur Kornet
+                </h3>
+                <span class="text-agam-red font-bold">Rp 14.000</span>
+              </div>
+              <p class="text-gray-600 mb-4 text-sm">
+                Klasik yang tak pernah salah. Indomie rebus dengan topping telur
+                setengah matang dan kornet sapi.
+              </p>
+            </div>
+          </div>
+          <!-- Menu Item 6: Es Teh Tarik -->
+          <div
+            class="bg-white rounded-xl shadow-lg overflow-hidden group hover:-translate-y-2 transition duration-300"
+          >
+            <div class="h-64 overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                alt="Es Teh Tarik Segar"
+                class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+              />
+            </div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-bold text-agam-dark font-display">
+                  Es Teh Tarik
+                </h3>
+                <span class="text-agam-red font-bold">Rp 12.000</span>
+              </div>
+              <p class="text-gray-600 mb-4 text-sm">
+                Versi dingin dari teh tarik. Segar, manis pas, dan creamy. Cocok
+                untuk cuaca panas Medan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-12">
+          <a
+            href="#"
+            class="inline-block px-8 py-3 bg-transparent border-2 border-agam-red text-agam-red font-bold rounded-lg hover:bg-agam-red hover:text-white transition"
+          >
+            Lihat Menu Lengkap PDF
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="text-center mb-16">
+          <span class="text-agam-red font-bold tracking-widest uppercase"
+            >Galeri</span
+          >
+          <h2 class="text-4xl font-display font-bold text-agam-dark mt-2">
+            Suasana Warkop
+          </h2>
+          <div class="w-24 h-1 bg-agam-yellow mx-auto mt-4 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div
+            class="col-span-2 row-span-2 relative overflow-hidden rounded-xl group"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+              alt="Suasana Ramai"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <div
+              class="absolute inset-0 bg-black/30 group-hover:bg-black/0 transition duration-300"
+            ></div>
+          </div>
+          <div class="relative overflow-hidden rounded-xl group">
+            <img
+              src="https://images.unsplash.com/photo-1525266178283-93e54b6f1311?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+              alt="Nongkrong"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+          </div>
+          <div class="relative overflow-hidden rounded-xl group">
+            <img
+              src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+              alt="Kopi"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+          </div>
+          <div class="relative overflow-hidden rounded-xl group">
+            <img
+              src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+              alt="Dessert"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+          </div>
+          <div class="relative overflow-hidden rounded-xl group">
+            <img
+              src="https://images.unsplash.com/photo-1626202157971-b956a93bf656?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"
+              alt="Cooking"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location / Footer -->
+    <footer id="location" class="bg-agam-dark text-white pt-20 pb-10">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+          <!-- Brand -->
+          <div>
+            <a
+              href="#"
+              class="text-3xl font-display font-bold text-white uppercase tracking-wider flex items-center gap-2 mb-6"
+            >
+              <span class="bg-agam-yellow text-agam-red px-2 py-1 rounded"
+                >AGAM</span
+              >
+              MEDAN
+            </a>
+            <p class="text-gray-400 mb-6">
+              Tempat nongkrong legendaris dengan cita rasa nusantara yang
+              otentik. Buka setiap hari 24 jam untuk menemani setiap momenmu.
+            </p>
+            <div class="flex space-x-4">
+              <a
+                href="#"
+                class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-agam-red transition"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="#"
+                class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-agam-red transition"
+              >
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.072 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <h3
+              class="text-xl font-bold font-display mb-6 border-l-4 border-agam-red pl-3"
+            >
+              Hubungi Kami
+            </h3>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <svg
+                  class="w-6 h-6 text-agam-red mt-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                <span class="text-gray-400"
+                  >Jl. H. Misbah No. 18, Medan, Sumatera Utara</span
+                >
+              </li>
+              <li class="flex items-start gap-3">
+                <svg
+                  class="w-6 h-6 text-agam-red mt-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
+                  />
+                </svg>
+                <span class="text-gray-400">+62 812-3456-7890</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Map -->
+          <div class="rounded-xl overflow-hidden h-48 bg-gray-800">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3981.9961741639!2d98.6635!3d3.5888!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3031303842dc542b%3A0x6280456e30b35583!2sWarkop%20Agam%20Multatuli!5e0!3m2!1sen!2sid!4v1620000000000!5m2!1sen!2sid"
+              width="100%"
+              height="100%"
+              style="border: 0"
+              allowfullscreen=""
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+
+        <div
+          class="border-t border-gray-800 pt-8 text-center text-sm text-gray-500"
+        >
+          <p>&copy; 2026 Warkop Agam Medan. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
